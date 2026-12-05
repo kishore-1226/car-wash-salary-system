@@ -1,0 +1,11 @@
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export const env = {
+  port: Number(process.env.PORT || 4000),
+  nodeEnv: process.env.NODE_ENV || 'development',
+  jwtSecret: process.env.JWT_SECRET || 'dev-only-change-in-production-min-32-chars',
+  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  cookieName: 'cw_auth_token',
+};
