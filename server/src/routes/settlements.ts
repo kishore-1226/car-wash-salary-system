@@ -95,7 +95,7 @@ router.patch('/payments/:id', requireAuth, requireAdmin, async (req, res, next) 
     const paidAt = combineDateAndTime(body.date, body.time);
 
     const updated = await prisma.salaryPayment.update({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       data: {
         employeeId: body.employeeId,
         year: body.year,
@@ -126,7 +126,7 @@ router.patch('/payments/:id', requireAuth, requireAdmin, async (req, res, next) 
 
 router.delete('/payments/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    await prisma.salaryPayment.delete({ where: { id: req.params.id } });
+    await prisma.salaryPayment.delete({ where: { id: String(req.params.id) } });
     res.json({ ok: true });
   } catch (err) {
     next(err);

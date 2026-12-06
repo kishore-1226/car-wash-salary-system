@@ -136,7 +136,7 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
     const occurredAt = combineDateAndTime(body.date, body.time);
 
     const updated = await prisma.advanceTransaction.update({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       data: {
         employeeId: body.employeeId,
         category: body.category,
@@ -167,7 +167,7 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
 
 router.delete('/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    await prisma.advanceTransaction.delete({ where: { id: req.params.id } });
+    await prisma.advanceTransaction.delete({ where: { id: String(req.params.id) } });
     res.json({ ok: true });
   } catch (err) {
     next(err);

@@ -173,9 +173,9 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
     const shares = splitAmountEqually(body.totalAmount, uniqueParticipantIds.length);
 
     const updated = await prisma.$transaction(async (tx) => {
-      await tx.expenseAllocation.deleteMany({ where: { batchId: req.params.id } });
+      await tx.expenseAllocation.deleteMany({ where: { batchId: String(req.params.id) } });
       return tx.expenseBatch.update({
-        where: { id: req.params.id },
+        where: { id: String(req.params.id) },
         data: {
           category: body.category,
           totalAmount: body.totalAmount,
@@ -191,7 +191,8 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
           },
         },
         include: {
-          allocations: {
+          allocations:
+          {
             include: {
               employee: { select: { id: true, employeeCode: true, name: true } },
             },
@@ -223,7 +224,7 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
 
 router.delete('/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    await prisma.expenseBatch.delete({ where: { id: req.params.id } });
+    await prisma.expenseBatch.delete({ where: { id: String(req.params.id) } });
     res.json({ ok: true });
   } catch (err) {
     next(err);

@@ -151,7 +151,7 @@ router.post('/', requireAuth, requireAdmin, async (req, res, next) => {
 router.get('/:id', requireAuth, requireSelfOrAdmin('id'), async (req, res, next) => {
   try {
     const employee = await prisma.employee.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       include: {
         user: { select: { username: true, isActive: true } },
       },
@@ -170,7 +170,7 @@ router.get('/:id', requireAuth, requireSelfOrAdmin('id'), async (req, res, next)
         joiningDate: employee.joiningDate,
         status: employee.status,
         isSample: employee.isSample,
-        username: employee.user.username,
+        username: employee.name,
         createdAt: employee.createdAt,
       },
     });
@@ -183,7 +183,7 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
     const body = updateEmployeeSchema.parse(req.body);
     const existing = await prisma.employee.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       include: { user: true },
     });
 
@@ -241,7 +241,7 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
         joiningDate: updated.joiningDate,
         status: updated.status,
         isSample: updated.isSample,
-        username: updated.user.username,
+        username: updated.name,
       },
     });
   } catch (err) {
@@ -252,7 +252,7 @@ router.patch('/:id', requireAuth, requireAdmin, async (req, res, next) => {
 router.delete('/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
     const existing = await prisma.employee.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
     });
     if (!existing) {
       throw new AppError('Employee not found', 404);

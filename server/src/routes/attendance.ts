@@ -149,7 +149,7 @@ router.put('/bulk', requireAuth, requireAdmin, async (req, res, next) => {
 
 router.delete('/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    await prisma.attendanceRecord.delete({ where: { id: req.params.id } });
+    await prisma.attendanceRecord.delete({ where: { id: String(req.params.id) } });
     res.json({ ok: true });
   } catch (err) {
     next(err);

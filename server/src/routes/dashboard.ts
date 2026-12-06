@@ -121,7 +121,7 @@ router.get(
       const month = Number(req.query.month || now.getMonth() + 1);
 
       const [summary] = await getMonthlySummaries(year, month, {
-        employeeId: req.params.id,
+        employeeId: String(req.params.id),
         includeInactive: true,
       });
 
