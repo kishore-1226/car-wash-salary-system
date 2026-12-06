@@ -32,7 +32,7 @@ const changePasswordSchema = z.object({
 function setAuthCookie(res: import('express').Response, token: string) {
   res.cookie(env.cookieName, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
