@@ -10,7 +10,7 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(`/api${path}`, {
+ const response = await fetch((import.meta.env.VITE_API_URL || '') + '/api' + path, {
     ...options,
     credentials: 'include',
     headers: {
